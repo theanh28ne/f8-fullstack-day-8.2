@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Document</title>
+
+  <link rel="stylesheet" href="./assets/css/reset.css" />
+
+  <link rel="stylesheet" href="./assets/css/styles.css" />
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+</head>
+
+<body>
+  <div class="wrapper">
+    <div class="inner">
+      <div class="course-list">
+        <div class="course-chapter">
+          <input class="chapter-checked" type="checkbox" id="chapter-1" />
+          <label class="chapter-title" for="chapter-1" aria-expanded="false">
+            <div class="chapter-stack">
+              <h2>1. Chương 1</h2>
+              <i class="up fa-solid fa-chevron-up chev"></i>
+              <i class="down fa-solid fa-chevron-down chev"></i>
+            </div>
+          </label>
+          <ul class="chapter-content">
+            <li><a href="">1.1 Bài 1</a></li>
+            <li><a href="">1.2 Bài 2</a></li>
+            <li><a href="">1.3 Bài 3</a></li>
+          </ul>
+        </div>
+        <div class="course-chapter">
+          <label class="chapter-title" for="chapter-2" aria-expanded="false">
+            <div class="chapter-stack">
+              <h2>2. Chương 2</h2>
+              <i class="up fa-solid fa-chevron-up chev"></i>
+              <i class="down fa-solid fa-chevron-down chev"></i>
+            </div>
+          </label>
+          <input type="checkbox" id="chapter-2" />
+          <ul class="chapter-content">
+            <li><a href="">2.1 Bài 1</a></li>
+            <li><a href="">2.2 Bài 2</a></li>
+            <li><a href="">2.3 Bài 3</a></li>
+
+          </ul>
+        </div>
+        <div class="course-chapter">
+          <label class="chapter-title" for="chapter-3" aria-expanded="false">
+            <div class="chapter-stack">
+              <h2>3. Chương 3</h2>
+              <i class="up fa-solid fa-chevron-up chev"></i>
+              <i class="down fa-solid fa-chevron-down chev"></i>
+            </div>
+          </label>
+          <input type="checkbox" id="chapter-3" />
+          <ul class="chapter-content">
+            <li><a href="">3.1 Bài 1</a></li>
+            <li><a href="">3.2 Bài 2</a></li>
+            <li><a href="">3.3 Bài 3</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+
+    document.querySelectorAll('.course-chapter').forEach(chapter => {
+      const label = chapter.querySelector('.chapter-title');
+      const checkbox = chapter.querySelector('input[type="checkbox"]');
+
+      if (checkbox && checkbox.checked) {
+        chapter.classList.add('open');
+        label.setAttribute('aria-expanded', 'true');
+      }
+      label.addEventListener('click', function (e) {
+        e.preventDefault();
+        const isOpen = chapter.classList.toggle('open');
+        label.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        if (checkbox) checkbox.checked = isOpen;
+      });
+    });
+  </script>
+</body>
+
+</html>
